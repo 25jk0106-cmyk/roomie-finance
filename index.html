@@ -2,108 +2,276 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>Roomie Finance</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
 </head>
+
 
 <body>
 
+
     <div class="container">
 
+
+        <!-- ==============================
+             HEADER
+        =============================== -->
+
         <header>
-            <h1>Roomie Finance</h1>
-            <p>Track your shared expenses easily.</p>
+
+            <h1>
+                Roomie Finance
+            </h1>
+
+            <p>
+                Track your shared expenses easily.
+            </p>
+
         </header>
 
-        <!-- Person Selection -->
+
+
+        <!-- ==============================
+             PERSON SELECTION
+        =============================== -->
+
         <section class="card">
-            <h2>Who are you?</h2>
+
+            <h2>
+                Who are you?
+            </h2>
+
 
             <div class="people">
-                <button class="person-btn" id="person1Btn" onclick="selectPerson('Person 1')">
+
+
+                <button
+                    class="person-btn"
+                    id="person1Btn"
+                    onclick="selectPerson('Person 1')"
+                >
                     Person 1
                 </button>
 
-                <button class="person-btn" id="person2Btn" onclick="selectPerson('Person 2')">
+
+                <button
+                    class="person-btn"
+                    id="person2Btn"
+                    onclick="selectPerson('Person 2')"
+                >
                     Person 2
                 </button>
+
+
             </div>
 
-            <p id="selectedPerson">Please select your name.</p>
+
+            <p id="selectedPerson">
+                Please select your name.
+            </p>
+
+
         </section>
 
 
-        <!-- Add Expense -->
+
+        <!-- ==============================
+             ADD EXPENSE
+        =============================== -->
+
         <section class="card">
 
-            <h2>Add Expense</h2>
+
+            <h2>
+                Add Expense
+            </h2>
+
 
             <form id="expenseForm">
 
-                <label for="description">What did you pay for?</label>
 
-                <input type="text" id="description" placeholder="e.g. Groceries" required>
-
-
-                <label for="amount">Amount (¥)</label>
-
-                <input type="number" id="amount" placeholder="e.g. 2000" min="1" required>
+                <label for="description">
+                    What did you pay for?
+                </label>
 
 
-                <button type="submit" class="add-btn">
+                <input
+                    type="text"
+                    id="description"
+                    placeholder="e.g. Groceries"
+                    required
+                >
+
+
+
+                <label for="amount">
+                    Amount (¥)
+                </label>
+
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="e.g. 2000"
+                    min="1"
+                    required
+                >
+
+
+                <button
+                    type="submit"
+                    class="add-btn"
+                >
                     + Add Expense
                 </button>
 
+
             </form>
+
 
         </section>
 
 
-        <!-- Summary -->
+
+        <!-- ==============================
+             MONTH
+        =============================== -->
+
         <section class="card">
 
-            <h2>Summary</h2>
+
+            <h2>
+                Monthly Records
+            </h2>
+
+
+            <label for="monthSelect">
+                Select month
+            </label>
+
+
+            <select
+                id="monthSelect"
+            >
+
+            </select>
+
+
+        </section>
+
+
+
+        <!-- ==============================
+             SUMMARY
+        =============================== -->
+
+        <section class="card">
+
+
+            <h2>
+                Summary
+            </h2>
+
 
             <div class="summary">
 
-                <div class="summary-box">
-                    <span>Person 1</span>
-                    <strong id="person1Total">¥0</strong>
-                </div>
 
                 <div class="summary-box">
-                    <span>Person 2</span>
-                    <strong id="person2Total">¥0</strong>
+
+                    <span>
+                        Person 1
+                    </span>
+
+                    <strong id="person1Total">
+                        ¥0
+                    </strong>
+
                 </div>
+
+
+
+                <div class="summary-box">
+
+                    <span>
+                        Person 2
+                    </span>
+
+                    <strong id="person2Total">
+                        ¥0
+                    </strong>
+
+                </div>
+
+
 
                 <div class="summary-box total">
-                    <span>Total</span>
-                    <strong id="totalAmount">¥0</strong>
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="totalAmount">
+                        ¥0
+                    </strong>
+
                 </div>
 
+
             </div>
 
-            <div id="balanceMessage" class="balance">
+
+
+            <div
+                id="balanceMessage"
+                class="balance"
+            >
                 No expenses yet.
             </div>
+
 
         </section>
 
 
-        <!-- Expense List -->
+
+        <!-- ==============================
+             EXPENSE LIST
+        =============================== -->
+
         <section class="card">
 
-            <div class="expense-header">
-                <h2>Expenses</h2>
 
-                <button onclick="deleteAllExpenses()" class="delete-all">
+            <div class="expense-header">
+
+
+                <h2>
+                    Expenses
+                </h2>
+
+
+                <button
+                    onclick="deleteAllExpenses()"
+                    class="delete-all"
+                >
                     Delete All
                 </button>
+
+
             </div>
+
+
 
             <div id="expenseList">
 
@@ -113,11 +281,20 @@
 
             </div>
 
+
         </section>
+
 
     </div>
 
-<script type="module" src="app.js"></script>
+
+
+    <!-- ==============================
+         FIREBASE + APP
+    =============================== -->
+
+    <script type="module" src="app.js"></script>
+
 
 </body>
 
