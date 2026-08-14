@@ -1,9 +1,16 @@
 // ==========================================
 // ROOMIE FINANCE
-// Monthly Expense Tracker
 // ==========================================
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+// ==========================================
+// FIREBASE
+// ==========================================
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
 
 import {
     getFirestore,
@@ -17,27 +24,49 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
+
 // ==========================================
 // FIREBASE CONFIG
 // ==========================================
 
 const firebaseConfig = {
-    apiKey: "AIzaSyCFeZP0_nqzqiL98_z8meKvIpYWPodYuBI",
-    authDomain: "roomie-finance-7d553.firebaseapp.com",
-    projectId: "roomie-finance-7d553",
-    storageBucket: "roomie-finance-7d553.firebasestorage.app",
-    messagingSenderId: "999629274877",
-    appId: "1:999629274877:web:f0c73a971880c152f10894",
-    measurementId: "G-NYTLVJG4GY"
+
+    apiKey:
+        "AIzaSyCFeZP0_nqzqiL98_z8meKvIpYWPodYuBI",
+
+    authDomain:
+        "roomie-finance-7d553.firebaseapp.com",
+
+    projectId:
+        "roomie-finance-7d553",
+
+    storageBucket:
+        "roomie-finance-7d553.firebasestorage.app",
+
+    messagingSenderId:
+        "999629274877",
+
+    appId:
+        "1:999629274877:web:f0c73a971880c152f10894",
+
+    measurementId:
+        "G-NYTLVJG4GY"
+
 };
+
 
 
 // ==========================================
 // START FIREBASE
 // ==========================================
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const app =
+    initializeApp(firebaseConfig);
+
+
+const db =
+    getFirestore(app);
+
 
 
 // ==========================================
@@ -46,106 +75,169 @@ const db = getFirestore(app);
 
 let selectedPerson = "";
 
-let selectedMonth = getCurrentMonth();
+let selectedMonth = "";
 
 let allExpenses = [];
 
 
+
 // ==========================================
 // GET CURRENT MONTH
-// Example: 2026-08
 // ==========================================
 
 function getCurrentMonth() {
 
-    const now = new Date();
+    const now =
+        new Date();
 
-    const year = now.getFullYear();
 
-    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const year =
+        now.getFullYear();
+
+
+    const month =
+        String(
+            now.getMonth() + 1
+        ).padStart(2, "0");
+
 
     return `${year}-${month}`;
+
 }
 
 
+
 // ==========================================
-// FORMAT MONTH
-// Example: 2026-08 → August 2026
+// MONTH NAME
 // ==========================================
 
-function formatMonth(monthString) {
+function formatMonth(month) {
 
-    const [year, month] = monthString.split("-");
+    const parts =
+        month.split("-");
 
-    const date = new Date(
-        Number(year),
-        Number(month) - 1,
-        1
+
+    const year =
+        Number(parts[0]);
+
+
+    const monthNumber =
+        Number(parts[1]);
+
+
+    const date =
+        new Date(
+            year,
+            monthNumber - 1,
+            1
+        );
+
+
+    return date.toLocaleDateString(
+        "en-US",
+        {
+            month: "long",
+            year: "numeric"
+        }
     );
 
-    return date.toLocaleDateString("en-US", {
-        month: "long",
-        year: "numeric"
-    });
 }
 
 
+
 // ==========================================
-// FORMAT DATE + TIME
+// DATE + TIME
 // ==========================================
 
-function formatDateTime(dateValue) {
+function formatDateTime(dateString) {
 
-    const date = new Date(dateValue);
+    const date =
+        new Date(dateString);
 
-    return date.toLocaleString("en-US", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-    });
+
+    return date.toLocaleString(
+        "en-US",
+        {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        }
+    );
+
 }
+
 
 
 // ==========================================
 // SELECT PERSON
 // ==========================================
 
-window.selectPerson = function(person) {
-
-    selectedPerson = person;
-
-    document.getElementById("selectedPerson").textContent =
-        "Selected: " + person;
-
-    document
-        .getElementById("person1Btn")
-        .classList.remove("selected");
-
-    document
-        .getElementById("person2Btn")
-        .classList.remove("selected");
+window.selectPerson =
+    function(person) {
 
 
-    if (person === "Person 1") {
+        selectedPerson =
+            person;
+
 
         document
-            .getElementById("person1Btn")
-            .classList.add("selected");
+            .getElementById(
+                "selectedPerson"
+            )
+            .textContent =
+            "Selected: " + person;
 
-    }
 
-
-    if (person === "Person 2") {
 
         document
-            .getElementById("person2Btn")
-            .classList.add("selected");
+            .getElementById(
+                "person1Btn"
+            )
+            .classList
+            .remove("selected");
 
-    }
 
-};
+        document
+            .getElementById(
+                "person2Btn"
+            )
+            .classList
+            .remove("selected");
+
+
+
+        if (
+            person === "Person 1"
+        ) {
+
+            document
+                .getElementById(
+                    "person1Btn"
+                )
+                .classList
+                .add("selected");
+
+        }
+
+
+
+        if (
+            person === "Person 2"
+        ) {
+
+            document
+                .getElementById(
+                    "person2Btn"
+                )
+                .classList
+                .add("selected");
+
+        }
+
+    };
+
 
 
 // ==========================================
@@ -153,405 +245,490 @@ window.selectPerson = function(person) {
 // ==========================================
 
 document
-    .getElementById("expenseForm")
-    .addEventListener("submit", async function(event) {
-
-        event.preventDefault();
-
-
-        // Check person
-
-        if (selectedPerson === "") {
-
-            alert(
-                "Please select Person 1 or Person 2 first."
-            );
-
-            return;
-
-        }
+    .getElementById(
+        "expenseForm"
+    )
+    .addEventListener(
+        "submit",
+        async function(event) {
 
 
-        // Get description
-
-        const description =
-            document
-                .getElementById("description")
-                .value
-                .trim();
+            event.preventDefault();
 
 
-        // Get amount
 
-        const amount =
-            Number(
+            // Check person
+
+            if (
+                selectedPerson === ""
+            ) {
+
+                alert(
+                    "Please select Person 1 or Person 2 first."
+                );
+
+                return;
+
+            }
+
+
+
+            // Description
+
+            const description =
                 document
-                    .getElementById("amount")
+                    .getElementById(
+                        "description"
+                    )
                     .value
-            );
+                    .trim();
 
 
-        // Validate
 
-        if (
-            description === "" ||
-            !Number.isFinite(amount) ||
-            amount <= 0
-        ) {
+            // Amount
 
-            alert(
-                "Please enter a valid expense."
-            );
+            const amount =
+                Number(
+                    document
+                        .getElementById(
+                            "amount"
+                        )
+                        .value
+                );
 
-            return;
+
+
+            // Validation
+
+            if (
+                description === "" ||
+                !Number.isFinite(amount) ||
+                amount <= 0
+            ) {
+
+                alert(
+                    "Please enter a valid expense."
+                );
+
+                return;
+
+            }
+
+
+
+            try {
+
+
+                // Real date and time
+
+                const now =
+                    new Date();
+
+
+                const date =
+                    now.toISOString();
+
+
+
+                // Current month
+
+                const month =
+                    getCurrentMonth();
+
+
+
+                // Save expense
+
+                await addDoc(
+                    collection(
+                        db,
+                        "expenses"
+                    ),
+                    {
+
+                        person:
+                            selectedPerson,
+
+                        description:
+                            description,
+
+                        amount:
+                            amount,
+
+                        date:
+                            date,
+
+                        month:
+                            month
+
+                    }
+                );
+
+
+
+                // Clear form
+
+                document
+                    .getElementById(
+                        "description"
+                    )
+                    .value = "";
+
+
+                document
+                    .getElementById(
+                        "amount"
+                    )
+                    .value = "";
+
+
+
+                // Show new month
+
+                selectedMonth =
+                    month;
+
+
+
+                alert(
+                    "Expense added! 🎉"
+                );
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    error
+                );
+
+
+                alert(
+                    "Could not add the expense."
+                );
+
+            }
 
         }
+    );
 
-
-        try {
-
-            // Current real date and time
-
-            const now = new Date();
-
-            const date =
-                now.toISOString();
-
-
-            // Current month
-
-            const month =
-                getCurrentMonth();
-
-
-            // Save to Firebase
-
-            await addDoc(
-                collection(db, "expenses"),
-                {
-
-                    person: selectedPerson,
-
-                    description: description,
-
-                    amount: amount,
-
-                    date: date,
-
-                    month: month
-
-                }
-            );
-
-
-            // Clear form
-
-            document
-                .getElementById("description")
-                .value = "";
-
-            document
-                .getElementById("amount")
-                .value = "";
-
-
-            alert(
-                "Expense added successfully! 🎉"
-            );
-
-        }
-
-        catch (error) {
-
-            console.error(
-                "Error adding expense:",
-                error
-            );
-
-            alert(
-                "Could not add the expense."
-            );
-
-        }
-
-    });
 
 
 // ==========================================
-// LOAD EXPENSES FROM FIREBASE
+// LOAD EXPENSES
 // ==========================================
 
 onSnapshot(
-    collection(db, "expenses"),
+
+    collection(
+        db,
+        "expenses"
+    ),
 
     function(snapshot) {
+
 
         allExpenses = [];
 
 
-        snapshot.forEach(function(documentSnapshot) {
 
-            const data =
-                documentSnapshot.data();
-
-
-            allExpenses.push({
-
-                id: documentSnapshot.id,
-
-                ...data
-
-            });
-
-        });
+        snapshot.forEach(
+            function(documentSnapshot) {
 
 
-        // Sort newest first
-
-        allExpenses.sort(function(a, b) {
-
-            return new Date(b.date) -
-                   new Date(a.date);
-
-        });
+                const data =
+                    documentSnapshot.data();
 
 
-        // Create month selector
 
-        createMonthSelector();
+                allExpenses.push({
+
+                    id:
+                        documentSnapshot.id,
+
+                    ...data
+
+                });
+
+            }
+        );
 
 
-        // Display selected month
 
-        displaySelectedMonth();
+        // Newest first
+
+        allExpenses.sort(
+            function(a, b) {
+
+                return new Date(
+                    b.date
+                ) -
+                new Date(
+                    a.date
+                );
+
+            }
+        );
+
+
+
+        createMonthList();
+
+
+
+        displayExpenses();
 
     },
+
 
     function(error) {
 
         console.error(
-            "Error loading expenses:",
             error
         );
+
 
         alert(
             "Could not load expenses."
         );
 
     }
+
 );
 
 
+
 // ==========================================
-// CREATE MONTH SELECTOR
+// CREATE MONTH LIST
 // ==========================================
 
-function createMonthSelector() {
-
-    const expenseSection =
-        document.getElementById("expenseList");
+function createMonthList() {
 
 
-    // Find existing selector
-
-    let selector =
-        document.getElementById("monthSelector");
-
-
-    if (!selector) {
-
-        selector =
-            document.createElement("select");
-
-        selector.id =
-            "monthSelector";
-
-
-        selector.style.width =
-            "100%";
-
-        selector.style.padding =
-            "12px";
-
-        selector.style.marginBottom =
-            "15px";
-
-        selector.style.borderRadius =
-            "9px";
-
-        selector.style.border =
-            "1px solid #ccc";
-
-        selector.style.fontSize =
-            "16px";
-
-
-        // Put selector before expenses
-
-        expenseSection.parentNode.insertBefore(
-            selector,
-            expenseSection
+    const monthSelect =
+        document.getElementById(
+            "monthSelect"
         );
 
-
-        selector.addEventListener(
-            "change",
-            function() {
-
-                selectedMonth =
-                    this.value;
-
-                displaySelectedMonth();
-
-            }
-        );
-
-    }
-
-
-    // Get all available months
 
     const months =
         new Set();
 
 
-    allExpenses.forEach(function(expense) {
 
-        if (expense.month) {
+    // Add months from expenses
 
-            months.add(expense.month);
+    allExpenses.forEach(
+        function(expense) {
+
+
+            if (
+                expense.month
+            ) {
+
+                months.add(
+                    expense.month
+                );
+
+            }
+
+            else if (
+                expense.date
+            ) {
+
+                const date =
+                    new Date(
+                        expense.date
+                    );
+
+
+                const year =
+                    date.getFullYear();
+
+
+                const month =
+                    String(
+                        date.getMonth() + 1
+                    ).padStart(
+                        2,
+                        "0"
+                    );
+
+
+                months.add(
+                    `${year}-${month}`
+                );
+
+            }
 
         }
-
-        else if (expense.date) {
-
-            const date =
-                new Date(expense.date);
-
-            const year =
-                date.getFullYear();
-
-            const month =
-                String(
-                    date.getMonth() + 1
-                ).padStart(2, "0");
-
-            months.add(
-                `${year}-${month}`
-            );
-
-        }
-
-    });
+    );
 
 
-    // Always include current month
+
+    // Always show current month
 
     months.add(
         getCurrentMonth()
     );
 
 
-    // Sort newest month first
+
+    // Sort newest first
 
     const sortedMonths =
-        Array.from(months).sort().reverse();
+        Array.from(
+            months
+        ).sort().reverse();
 
 
-    selector.innerHTML = "";
 
-
-    sortedMonths.forEach(function(month) {
-
-        const option =
-            document.createElement("option");
-
-
-        option.value =
-            month;
-
-
-        option.textContent =
-            formatMonth(month);
-
-
-        if (month === selectedMonth) {
-
-            option.selected = true;
-
-        }
-
-
-        selector.appendChild(option);
-
-    });
-
-
-    // If selected month disappeared
+    // If nothing selected
 
     if (
-        !months.has(selectedMonth) &&
-        sortedMonths.length > 0
+        selectedMonth === ""
     ) {
 
         selectedMonth =
-            sortedMonths[0];
-
-        selector.value =
-            selectedMonth;
+            getCurrentMonth();
 
     }
+
+
+
+    // Rebuild dropdown
+
+    monthSelect.innerHTML = "";
+
+
+
+    sortedMonths.forEach(
+        function(month) {
+
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                month;
+
+
+            option.textContent =
+                formatMonth(
+                    month
+                );
+
+
+            if (
+                month === selectedMonth
+            ) {
+
+                option.selected =
+                    true;
+
+            }
+
+
+            monthSelect.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+
+    // Change month
+
+    monthSelect.onchange =
+        function() {
+
+
+            selectedMonth =
+                this.value;
+
+
+            displayExpenses();
+
+        };
 
 }
 
 
+
 // ==========================================
-// DISPLAY SELECTED MONTH
+// DISPLAY EXPENSES
 // ==========================================
 
-function displaySelectedMonth() {
+function displayExpenses() {
+
 
     const expenseList =
-        document.getElementById("expenseList");
+        document.getElementById(
+            "expenseList"
+        );
 
 
     expenseList.innerHTML = "";
 
 
-    // Filter expenses for selected month
+
+    // Filter current month
 
     const monthlyExpenses =
-        allExpenses.filter(function(expense) {
-
-            let expenseMonth =
-                expense.month;
+        allExpenses.filter(
+            function(expense) {
 
 
-            // Support old expenses
-            // that don't have "month"
+                let expenseMonth =
+                    expense.month;
 
-            if (!expenseMonth && expense.date) {
 
-                const date =
-                    new Date(expense.date);
 
-                const year =
-                    date.getFullYear();
+                // Support old expenses
 
-                const month =
-                    String(
-                        date.getMonth() + 1
-                    ).padStart(2, "0");
+                if (
+                    !expenseMonth &&
+                    expense.date
+                ) {
 
-                expenseMonth =
-                    `${year}-${month}`;
+                    const date =
+                        new Date(
+                            expense.date
+                        );
+
+
+                    const year =
+                        date.getFullYear();
+
+
+                    const month =
+                        String(
+                            date.getMonth() + 1
+                        ).padStart(
+                            2,
+                            "0"
+                        );
+
+
+                    expenseMonth =
+                        `${year}-${month}`;
+
+                }
+
+
+
+                return (
+                    expenseMonth ===
+                    selectedMonth
+                );
 
             }
+        );
 
-
-            return expenseMonth === selectedMonth;
-
-        });
 
 
     // Totals
@@ -561,14 +738,19 @@ function displaySelectedMonth() {
     let person2Total = 0;
 
 
-    // No expenses
 
-    if (monthlyExpenses.length === 0) {
+    // Nothing this month
+
+    if (
+        monthlyExpenses.length === 0
+    ) {
 
         expenseList.innerHTML =
-            `<p class="empty">
+            `
+            <p class="empty">
                 No expenses for ${formatMonth(selectedMonth)}.
-            </p>`;
+            </p>
+            `;
 
 
         updateSummary(
@@ -582,90 +764,132 @@ function displaySelectedMonth() {
     }
 
 
+
     // Display expenses
 
-    monthlyExpenses.forEach(function(expense) {
-
-        const amount =
-            Number(expense.amount) || 0;
+    monthlyExpenses.forEach(
+        function(expense) {
 
 
-        if (
-            expense.person === "Person 1"
-        ) {
-
-            person1Total += amount;
-
-        }
+            const amount =
+                Number(
+                    expense.amount
+                ) || 0;
 
 
-        if (
-            expense.person === "Person 2"
-        ) {
 
-            person2Total += amount;
+            // Person 1
 
-        }
+            if (
+                expense.person ===
+                "Person 1"
+            ) {
 
+                person1Total +=
+                    amount;
 
-        const expenseElement =
-            document.createElement("div");
-
-
-        expenseElement.className =
-            "expense";
+            }
 
 
-        const formattedDate =
-            formatDateTime(
-                expense.date
+
+            // Person 2
+
+            if (
+                expense.person ===
+                "Person 2"
+            ) {
+
+                person2Total +=
+                    amount;
+
+            }
+
+
+
+            // Create expense box
+
+            const expenseElement =
+                document.createElement(
+                    "div"
+                );
+
+
+            expenseElement.className =
+                "expense";
+
+
+
+            const date =
+                formatDateTime(
+                    expense.date
+                );
+
+
+
+            expenseElement.innerHTML = `
+
+                <div class="expense-top">
+
+                    <span class="expense-description">
+
+                        ${escapeHTML(
+                            expense.description
+                        )}
+
+                    </span>
+
+
+                    <span class="expense-amount">
+
+                        ¥${amount.toLocaleString()}
+
+                    </span>
+
+                </div>
+
+
+
+                <div class="expense-bottom">
+
+                    <span>
+
+                        ${escapeHTML(
+                            expense.person
+                        )}
+
+                        ·
+
+                        ${date}
+
+                    </span>
+
+
+
+                    <button
+                        class="delete-btn"
+                        onclick="deleteExpense('${expense.id}')"
+                    >
+
+                        Delete
+
+                    </button>
+
+                </div>
+
+            `;
+
+
+
+            expenseList.appendChild(
+                expenseElement
             );
 
-
-        expenseElement.innerHTML = `
-
-            <div class="expense-top">
-
-                <span class="expense-description">
-                    ${escapeHTML(expense.description)}
-                </span>
-
-                <span class="expense-amount">
-                    ¥${amount.toLocaleString()}
-                </span>
-
-            </div>
+        }
+    );
 
 
-            <div class="expense-bottom">
 
-                <span>
-                    ${escapeHTML(expense.person)}
-                    ·
-                    ${formattedDate}
-                </span>
-
-
-                <button
-                    class="delete-btn"
-                    onclick="deleteExpense('${expense.id}')"
-                >
-                    Delete
-                </button>
-
-            </div>
-
-        `;
-
-
-        expenseList.appendChild(
-            expenseElement
-        );
-
-    });
-
-
-    // Update totals
+    // Update summary
 
     updateSummary(
         person1Total,
@@ -673,6 +897,7 @@ function displaySelectedMonth() {
     );
 
 }
+
 
 
 // ==========================================
@@ -684,29 +909,41 @@ function updateSummary(
     person2
 ) {
 
+
     const total =
-        person1 + person2;
+        person1 +
+        person2;
+
 
 
     document
-        .getElementById("person1Total")
+        .getElementById(
+            "person1Total"
+        )
         .textContent =
         "¥" +
         person1.toLocaleString();
 
 
+
     document
-        .getElementById("person2Total")
+        .getElementById(
+            "person2Total"
+        )
         .textContent =
         "¥" +
         person2.toLocaleString();
 
 
+
     document
-        .getElementById("totalAmount")
+        .getElementById(
+            "totalAmount"
+        )
         .textContent =
         "¥" +
         total.toLocaleString();
+
 
 
     const balanceMessage =
@@ -715,9 +952,12 @@ function updateSummary(
         );
 
 
-    // No expenses
 
-    if (total === 0) {
+    // Nothing
+
+    if (
+        total === 0
+    ) {
 
         balanceMessage.textContent =
             "No expenses yet.";
@@ -727,10 +967,12 @@ function updateSummary(
     }
 
 
-    // Each person should pay half
+
+    // Half each
 
     const eachPersonShouldPay =
         total / 2;
+
 
 
     const difference =
@@ -738,10 +980,13 @@ function updateSummary(
         eachPersonShouldPay;
 
 
+
     // Balanced
 
     if (
-        Math.abs(difference) < 1
+        Math.abs(
+            difference
+        ) < 1
     ) {
 
         balanceMessage.textContent =
@@ -752,9 +997,12 @@ function updateSummary(
     }
 
 
+
     // Person 1 paid more
 
-    if (difference > 0) {
+    if (
+        difference > 0
+    ) {
 
         balanceMessage.textContent =
             "Person 2 should pay Person 1 ¥" +
@@ -764,6 +1012,8 @@ function updateSummary(
 
     }
 
+
+
     // Person 2 paid more
 
     else {
@@ -771,12 +1021,15 @@ function updateSummary(
         balanceMessage.textContent =
             "Person 1 should pay Person 2 ¥" +
             Math.round(
-                Math.abs(difference)
+                Math.abs(
+                    difference
+                )
             ).toLocaleString();
 
     }
 
 }
+
 
 
 // ==========================================
@@ -786,17 +1039,22 @@ function updateSummary(
 window.deleteExpense =
     async function(id) {
 
+
         const confirmDelete =
             confirm(
                 "Delete this expense?"
             );
 
 
-        if (!confirmDelete) {
+
+        if (
+            !confirmDelete
+        ) {
 
             return;
 
         }
+
 
 
         try {
@@ -814,9 +1072,9 @@ window.deleteExpense =
         catch (error) {
 
             console.error(
-                "Error deleting expense:",
                 error
             );
+
 
             alert(
                 "Could not delete the expense."
@@ -827,12 +1085,14 @@ window.deleteExpense =
     };
 
 
+
 // ==========================================
-// DELETE ALL EXPENSES
+// DELETE ALL
 // ==========================================
 
 window.deleteAllExpenses =
     async function() {
+
 
         const confirmDelete =
             confirm(
@@ -840,14 +1100,19 @@ window.deleteAllExpenses =
             );
 
 
-        if (!confirmDelete) {
+
+        if (
+            !confirmDelete
+        ) {
 
             return;
 
         }
 
 
+
         try {
+
 
             const snapshot =
                 await getDocs(
@@ -858,12 +1123,17 @@ window.deleteAllExpenses =
                 );
 
 
+
             const batch =
-                writeBatch(db);
+                writeBatch(
+                    db
+                );
+
 
 
             snapshot.forEach(
                 function(documentSnapshot) {
+
 
                     batch.delete(
                         doc(
@@ -877,7 +1147,9 @@ window.deleteAllExpenses =
             );
 
 
+
             await batch.commit();
+
 
 
             alert(
@@ -889,9 +1161,9 @@ window.deleteAllExpenses =
         catch (error) {
 
             console.error(
-                "Error deleting all expenses:",
                 error
             );
+
 
             alert(
                 "Could not delete all expenses."
@@ -902,15 +1174,18 @@ window.deleteAllExpenses =
     };
 
 
+
 // ==========================================
 // SECURITY
-// Prevent HTML injection
 // ==========================================
 
 function escapeHTML(text) {
 
+
     const div =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
 
     div.textContent =
